@@ -32,7 +32,7 @@ android {
         versionName = AppConfig.versionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86_64"))
+            abiFilters.addAll(listOf("arm64-v8a"))
         }
         externalNativeBuild {
             cmake {
@@ -93,12 +93,12 @@ android {
         getByName("androidTest").assets.srcDir("$projectDir/schemas")
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
         isCoreLibraryDesugaringEnabled = true
 
         kotlin {
-            jvmToolchain(21)
+            jvmToolchain(17)
             kotlinOptions {
                 freeCompilerArgs += "-opt-in=kotlin.ExperimentalUnsignedTypes"
             }
